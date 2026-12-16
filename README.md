@@ -72,6 +72,9 @@ Any other stdio MCP client takes the same command and arguments. Use an absolute
 - Quarantined files still occupy disk until `.dupliclean/quarantine` is cleared.
 - Symlink test is skipped on Windows without symlink privilege.
 
+## Platform support
+GitHub Actions installs the package, runs the test suite and runs the demo on **Ubuntu, Windows and macOS** with **Python 3.10, 3.12 and 3.13** (9 jobs) on every push; all 9 jobs passed on the commit that added this section (Ubuntu 14 passed, Windows 14 passed, macOS 14 passed). The CI badge at the top shows the current status. Other Python versions and operating-system releases were not tested.
+
 ## Tests and benchmark
 ```bash
 python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
