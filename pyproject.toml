@@ -9,15 +9,15 @@ description = "Duplicate file finder with content hashing and safe cleanup"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-dependencies = [
-    "mcp"
-]
+dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7", "mcp>=1.2"]
 
 [project.scripts]
 dupliclean = "dupliclean.cli:main"
+dupliclean-mcp = "dupliclean.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -52,6 +52,7 @@ Tools: `find_duplicates` (read-only), `quarantine_duplicates` (preview unless `c
 
 ## Tests and benchmark
 ```bash
+python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
 python -m pytest -q
 python benchmarks/bench.py 3000 --write
 ```
