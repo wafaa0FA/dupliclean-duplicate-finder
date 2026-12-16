@@ -1,5 +1,7 @@
 # DupliClean — Duplicate File Finder
 
+[![CI](https://github.com/wafaa0FA/dupliclean-duplicate-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/wafaa0FA/dupliclean-duplicate-finder/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Find byte-identical duplicate files using content hashing, see exactly how much space you can reclaim, and remove duplicates **safely** (reversible quarantine by default). Pure Python standard library, fully offline.
 
 ![demo](docs/demo.png)
@@ -8,7 +10,7 @@ Find byte-identical duplicate files using content hashing, see exactly how much 
 ## Install and run
 
 ```bash
-git clone <repo-url> && cd DupliClean
+git clone https://github.com/wafaa0FA/dupliclean-duplicate-finder.git && cd dupliclean-duplicate-finder
 python -m pip install -e .
 python -m dupliclean demo
 ```
@@ -42,6 +44,26 @@ pip install -e ".[mcp]"
 dupliclean-mcp --allow ~/Pictures
 ```
 Tools: `find_duplicates` (read-only), `quarantine_duplicates` (preview unless `confirm=true`), `restore_quarantine` (`confirm=true`). Access is limited to `--allow` directories. **No permanent-delete tool is exposed over MCP.**
+
+### MCP client configuration
+Install the package with its MCP extra into the Python your client will use (`python -m pip install -e ".[mcp]"`), then register the server. `python -m dupliclean.mcp_server` works on Windows, macOS and Linux without relying on PATH.
+
+**Claude Desktop** (`claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "dupliclean": {
+      "command": "python",
+      "args": ["-m", "dupliclean.mcp_server", "--allow", "/path/to/folder"]
+    }
+  }
+}
+```
+**Claude Code:** `claude mcp add dupliclean -- python -m dupliclean.mcp_server --allow /path/to/folder`
+
+Any other stdio MCP client takes the same command and arguments. Use an absolute path to the right interpreter (for example your virtual environment's `python`) if `python` is not the one with DupliClean installed. `--allow` may be repeated; `DUPLICLEAN_ALLOWED_DIRS` (path-separator list) is an alternative. With no allowed directory the server refuses every path.
+
+**What was verified** (real stdio sessions, see `tests/test_mcp.py`): the server starts, tools are discovered, tools return structured results on the bundled sample data, paths outside the allowed directories are refused with a readable reason and no side effect. `quarantine_duplicates` and `restore_quarantine` do nothing unless `confirm=true`; duplicates are moved to a quarantine folder, never deleted.
 
 ## Supported inputs and limitations
 - Any file type; comparison is by content, not name or metadata. Symlinks are skipped. Empty files are duplicates of each other unless `--min-size 1` (the default) excludes them.
